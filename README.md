@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Link data model
+
+The Drizzle schema in `db/schema.ts` defines `links` and `link_clicks`. Short codes are globally unique, case-sensitive, and limited to 1-64 letters, digits, hyphens, or underscores. Links can expire or be disabled. A nullable `user_id` identifies the Clerk owner; links without an owner are anonymous and cannot be claimed or managed from an account. The application must validate destination URLs and reserved route names before creating links, and scope private reads and writes to the authenticated Clerk user.
+
+Each successful redirect should add one `link_clicks` row when click tracking is implemented; total clicks are counted from these rows rather than stored separately. Deleting a link also deletes its click history. Click rows can include raw IP addresses and user agents and persist until the link is deleted; establish appropriate notice, access controls, and a production retention policy before collecting this data. The current landing-page copy says an account is required to create links and will need updating when anonymous creation is added. No migration or database update is included here.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
