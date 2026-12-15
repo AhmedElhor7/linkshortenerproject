@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "Neon": {
+        "type": "remote",
+        "url": "https://mcp.neon.tech/mcp"
+      }
+    }
+  }
+}
