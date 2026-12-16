@@ -9,6 +9,8 @@ import {
 } from 'lucide-react'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { SectionHeading } from '@/components/landing/section-heading'
+import { Reveal } from '@/components/motion/reveal'
+import { Spotlight } from '@/components/motion/spotlight'
 
 const features: { icon: LucideIcon; title: string; description: string }[] = [
   {
@@ -57,16 +59,20 @@ export function Features() {
         description="Shortly keeps link shortening simple, with the essentials built in from day one."
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature) => (
-          <Card key={feature.title}>
-            <CardHeader>
-              <span className="mb-2 flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
-                <feature.icon className="size-5" aria-hidden="true" />
-              </span>
-              <CardTitle>{feature.title}</CardTitle>
-              <CardDescription>{feature.description}</CardDescription>
-            </CardHeader>
-          </Card>
+        {features.map((feature, index) => (
+          <Reveal key={feature.title} delay={(index % 3) * 90}>
+            <Spotlight className="h-full">
+              <Card className="h-full">
+                <CardHeader>
+                  <span className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20 transition-all duration-300 ease-snappy group-hover/spot:scale-110 group-hover/spot:rotate-3 group-hover/spot:bg-primary group-hover/spot:text-primary-foreground group-hover/spot:shadow-[0_0_24px_-2px_var(--primary)]">
+                    <feature.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <CardTitle>{feature.title}</CardTitle>
+                  <CardDescription>{feature.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Spotlight>
+          </Reveal>
         ))}
       </div>
     </section>

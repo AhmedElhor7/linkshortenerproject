@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import { SectionHeading } from '@/components/landing/section-heading'
+import { Reveal } from '@/components/motion/reveal'
 
 const faqs = [
   {
@@ -52,7 +53,8 @@ export function Faq() {
         title="Frequently asked questions"
         description="Answers to common questions about Shortly."
       />
-      <Accordion>
+      <Reveal delay={120}>
+        <Accordion>
         {faqs.map((faq) => (
           <AccordionItem key={faq.value} value={faq.value}>
             <AccordionTrigger>{faq.question}</AccordionTrigger>
@@ -61,7 +63,8 @@ export function Faq() {
             </AccordionContent>
           </AccordionItem>
         ))}
-      </Accordion>
+        </Accordion>
+      </Reveal>
     </section>
   )
 }

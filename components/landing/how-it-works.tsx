@@ -1,6 +1,8 @@
 import { Badge } from '@/components/ui/badge'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { SectionHeading } from '@/components/landing/section-heading'
+import { Reveal } from '@/components/motion/reveal'
+import { Spotlight } from '@/components/motion/spotlight'
 
 const steps = [
   {
@@ -33,13 +35,23 @@ export function HowItWorks() {
       <ol className="grid gap-4 md:grid-cols-3">
         {steps.map((step, index) => (
           <li key={step.title} className="flex">
-            <Card className="w-full">
-              <CardHeader className="gap-2">
-                <Badge variant="outline">Step {index + 1}</Badge>
-                <CardTitle>{step.title}</CardTitle>
-                <CardDescription>{step.description}</CardDescription>
-              </CardHeader>
-            </Card>
+            <Reveal delay={index * 120} className="flex w-full">
+              <Spotlight className="w-full">
+                <Card className="h-full">
+                  <CardHeader className="gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="text-gradient font-mono text-5xl font-semibold transition-transform duration-300 ease-snappy group-hover/spot:scale-110 origin-left"
+                    >
+                      0{index + 1}
+                    </span>
+                    <Badge variant="outline">Step {index + 1}</Badge>
+                    <CardTitle>{step.title}</CardTitle>
+                    <CardDescription>{step.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              </Spotlight>
+            </Reveal>
           </li>
         ))}
       </ol>

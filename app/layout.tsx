@@ -27,9 +27,26 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}>
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <ClerkProvider>
+        <ClerkProvider
+          appearance={{
+            variables: {
+              colorPrimary: '#6fe0f2',
+              colorPrimaryForeground: '#0b1426',
+              colorBackground: '#1a1b34',
+              colorInput: '#232547',
+              colorInputForeground: '#f1f3fb',
+              colorForeground: '#f1f3fb',
+              colorMutedForeground: '#a4a8c8',
+              colorMuted: '#232547',
+              colorNeutral: '#f1f3fb',
+              colorBorder: '#2d3057',
+              colorRing: '#6fe0f2',
+              borderRadius: '0.75rem',
+            },
+          }}
+        >
           <SiteHeader />
           {children}
           <SiteFooter />
